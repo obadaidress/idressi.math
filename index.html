@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>مدرس رياضيات | دروس تفاعلية</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tajawal', 'Cairo', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e2a3a;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        .main-header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 14px 32px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-left a, .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 20px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .nav-left a i, .nav-right a i {
+            font-size: 1.5rem;
+        }
+
+        .nav-left a:hover, .nav-right a:hover {
+            background: #ffb347;
+            color: #1e2a3a;
+        }
+
+        /* خلفية متحركة */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1.2s ease-in-out;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 3;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            text-align: center;
+            color: white;
+            width: 90%;
+            max-width: 700px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .btn-math {
+            background: #ffb347;
+            color: #1e2a3a;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        /* الأقسام */
+        .section-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            color: #1e466e;
+            border-bottom: 3px solid #ffb347;
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+        }
+
+        .title-center {
+            text-align: center;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* البطاقات القابلة للنقر */
+        .clickable-card {
+            background: linear-gradient(145deg, #fef9e6, #fff5e0);
+            border-radius: 28px;
+            padding: 25px;
+            width: 280px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid #ffe0a3;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .clickable-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffb347;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+        }
+
+        .clickable-card i {
+            font-size: 2.8rem;
+            color: #ff8c42;
+            margin-bottom: 15px;
+        }
+
+        .clickable-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #1e466e;
+        }
+
+        /* القوائم المنسدلة (Lists) */
+        .lessons-list, .videos-list {
+            margin-top: 20px;
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 15px;
+            border-right: 5px solid #ffb347;
+            display: none;
+        }
+
+        .lessons-list.show, .videos-list.show {
+            display: block;
+        }
+
+        .lesson-item {
+            background: white;
+            margin: 10px 0;
+            padding: 12px 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .lesson-item:hover {
+            background: #ffb34720;
+            border-color: #ffb347;
+            transform: translateX(5px);
+        }
+
+        .lesson-item i {
+            font-size: 1.3rem;
+            color: #ff8c42;
+        }
+
+        .video-item {
+            background: #eef2fa;
+            margin: 8px 0;
+            padding: 10px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+            border-right: 3px solid #1e466e;
+        }
+
+        .video-item:hover {
+            background: #d4e0f0;
+            transform: translateX(5px);
+        }
+
+        .video-item i {
+            font-size: 1.2rem;
+            color: #e4405f;
+        }
+
+        .back-btn {
+            background: #1e466e;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: #ffb347;
+            color: #1e2a3a;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a2b3e;
+            color: #eee;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 50px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            color: white;
+            background: #1f4e6e;
+            width: 50px;
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 24px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #ffb347;
+            color: #0a2b3e;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 680px) {
+            .main-header { padding: 8px 16px; }
+            .nav-left a, .nav-right a { padding: 5px 12px; font-size: 1rem; }
+            .hero-content h1 { font-size: 1.7rem; }
+            .clickable-card { width: 260px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="nav-left"><a href="#towasea"><i class="fas fa-chalkboard-teacher"></i> تواسع</a></div>
+    <div class="nav-right"><a href="#baccalaureate"><i class="fas fa-graduation-cap"></i> بكالوريات</a></div>
+</header>
+
+<!-- خلفية متحركة -->
+<section class="hero-slider">
+    <div class="slider-container">
+        <div class="slide" style="background-image: url('img/ORFF360-scaled.jpg');"></div>
+        <div class="overlay"></div>
+    </div>
+    <div class="hero-content">
+        <h1>أ.عبادة ادريس</h1>
+        <p>المقاطع القصيرة ليست كافية، ولا تغني عن الدراسة بالورقة والقلم، هدف الصفحة المساعدة والتبسيط لمادة الرياضيات، والأهم تشجيعك على الدراسة.</p>
+        <a href="#towasea" class="btn-math"><i class="fas fa-play-circle"></i> ابدأ التعلم الآن</a>
+    </div>
+</section>
+
+<!-- قسم التواسع -->
+<div id="towasea" class="section-container">
+    <div class="title-center">
+        <h2 class="section-title"><i class="fas fa-users"></i> حصص التواسع</h2>
+    </div>
+    <div class="cards-grid">
+        <!-- بطاقة الجبر (قابلة للنقر) -->
+        <div class="clickable-card" data-subject="algebra">
+            <i class="fas fa-calculator"></i>
+            <h3>الجبر</h3>
+            <p>اضغط لاستعراض الدروس والفيديوهات</p>
+        </div>
+        <div class="clickable-card" data-subject="geometry">
+            <i class="fas fa-shapes"></i>
+            <h3>الهندسة</h3>
+            <p>اضغط لاستعراض الدروس والفيديوهات</p>
+        </div>
+    </div>
+
+    <!-- منطقة عرض القوائم (ستظهر هنا عند الضغط على الجبر) -->
+    <div id="dynamic-content" style="margin-top: 30px;"></div>
+</div>
+
+<!-- قسم البكالوريات -->
+<div id="baccalaureate" class="section-container">
+    <div class="title-center">
+        <h2 class="section-title"><i class="fas fa-star-of-life"></i> البكالوريات</h2>
+    </div>
+    <div class="cards-grid">
+        <div class="clickable-card">
+            <i class="fas fa-square-root-alt"></i>
+            <h3>تحضير مكثف</h3>
+            <p>تمارين ومراجعات</p>
+        </div>
+        <div class="clickable-card">
+            <i class="fas fa-brain"></i>
+            <h3>تمارين متقدمة</h3>
+            <p>للابتدائي</p>
+        </div>
+    </div>
+</div>
+
+<!-- فوتر -->
+<footer>
+    <div class="social-icons">
+        <a href="https://wa.me/963934902664" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/obada_idress_?igsh=bnoybWxjaDNtc3Y2" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://t.me/yourusername" target="_blank"><i class="fab fa-telegram"></i></a>
+    </div>
+    <p>© 2025 أستاذ الرياضيات – دروس تفاعلية مع فيديوهات إنستغرام</p>
+</footer>
+
+<script>
+    // بيانات الدروس والفيديوهات
+    const lessonsData = {
+        algebra: {
+            title: "📚 دروس الجبر",
+            lessons: [
+                {
+                    name: "النشر والتحليل",
+                    videos: [
+                        { number: 1, url: "https://www.instagram.com/reel/DQ6njt7iDTh/?igsh=a2V0MG04djkydmF4" },
+                        { number: 2, url: "https://www.instagram.com/reel/DR4fmgUiERu/?igsh=MWU0bXpiNW9odmJtYQ==" },
+                        { number: 3, url: "https://www.instagram.com/reel/DULgDwbCGfo/?igsh=MTZ1aHY4Zmx0Y3d2Ng==" },
+                        { number: 4, url: "https://www.instagram.com/reel/DYEz1AkIfuG/?igsh=MTdxYXNyOHc5MDZpaA==" },
+                        { number: 5, url: "https://www.instagram.com/reel/DYWgEK9o7vL/?igsh=NmZ4aWIwZXV4MTl6" },
+                        { number: 6, url: "https://www.instagram.com/reel/DYY7djAo5vX/?igsh=M2VxbDhlMGJpanJx" },
+                        { number: 7, url: "https://www.instagram.com/reel/DYcrPS1IHND/?igsh=MXZ5enB2anF0YmRwOA==" },
+                        { number: 8, url: "https://www.instagram.com/reel/DYe-QkJI0-R/?igsh=NzlzNXVoZDRnOGM=" },
+                        { number: 9, url: "https://www.instagram.com/reel/DYhiKIBIsA1/?igsh=aXRxZ3dkcHY1MnNu" },
+                        { number: 10, url: "https://www.instagram.com/reel/DYkXVtRoblY/?igsh=Y3BjZmh4NWoxczgx" },
+                        { number: 11, url: "https://www.instagram.com/reel/DYpXvL1INvV/?igsh=ZGtmdGV5anNzNThj" },
+                        { number: 12, url: "https://www.instagram.com/reel/DYrC3pNIZXZ/?igsh=MzdleGNsdXJpMG4x" },
+                        { number: 13, url: "https://www.instagram.com/reel/DYtsMQTo0H0/?igsh=MWF5ZmFlMzc0cWN6dQ==" },
+                        { number: 14, url: "https://www.instagram.com/reel/DYzUQ-7IFcU/?igsh=MXY4MGEzNHI0d2QwYg==" },
+                    ]
+                },
+                {
+                    name: "المتراجحات",
+                    videos: [
+                        { number: 1, url: "https://www.instagram.com/reel/رابط_ريلز4/" },
+                        { number: 2, url: "https://www.instagram.com/reel/رابط_ريلز5/" }
+                    ]
+                },
+                {
+                    name: "نظم المعادلات",
+                    videos: [
+                        { number: 1, url: "https://www.instagram.com/reel/رابط_ريلز6/" },
+                        { number: 2, url: "https://www.instagram.com/reel/رابط_ريلز7/" },
+                        { number: 3, url: "https://www.instagram.com/reel/رابط_ريلز8/" }
+                    ]
+                }
+            ]
+        },
+           geometry: {
+        title: "📐 دروس الهندسة",
+        lessons: [
+            {
+                name: "النسبة والتناسب",
+                videos: [
+                    { number: 1, url: "https://www.instagram.com/reel/DYwQdFkoAUm/?igsh=ZW13cHpzcThmYnFs" },
+                    { number: 2, url: "https://www.instagram.com/reel/DZSMxg1IvW7/?igsh=OXJ4d3RrdWlmd2Q4" },
+                    { number: 3, url: "https://www.instagram.com/reel/DZSNGAcoKLJ/?igsh=N2pleXd2YTAwdXhz" }
+                ]
+            },
+            {
+                name: "المساحات والمحيطات",
+                videos: [
+                    { number: 1, url: "https://www.instagram.com/reel/رابط_مساحات1/" },
+                    { number: 2, url: "https://www.instagram.com/reel/رابط_مساحات2/" }
+                ]
+            },
+            {
+                name: "الدائرة",
+                videos: [
+                    { number: 1, url: "https://www.instagram.com/reel/رابط_دائرة1/" },
+                    { number: 2, url: "https://www.instagram.com/reel/رابط_دائرة2/" },
+                    { number: 3, url: "https://www.instagram.com/reel/رابط_دائرة3/" }
+                ]
+            },
+            {
+                name: "نظرية فيثاغورس",
+                videos: [
+                    { number: 1, url: "https://www.instagram.com/reel/رابط_فيثاغورس1/" },
+                    { number: 2, url: "https://www.instagram.com/reel/رابط_فيثاغورس2/" }
+                ]
+            }
+        ]
+    }
+};
+
+    let currentSubject = null;
+    let currentLessonIndex = null;
+
+    // عرض قائمة الدروس
+    function showLessonsList(subject) {
+        currentSubject = subject;
+        currentLessonIndex = null;
+        const data = lessonsData[subject];
+        if (!data) return;
+
+        let html = `
+            <div class="lessons-list show" id="lessonsPanel">
+                <button class="back-btn" onclick="closeLessons()"><i class="fas fa-arrow-right"></i> إغلاق</button>
+                <h3 style="color:#1e466e; margin-bottom:15px;">${data.title}</h3>
+        `;
+        
+        data.lessons.forEach((lesson, idx) => {
+            html += `
+                <div class="lesson-item" onclick="showVideosList(${idx})">
+                    <i class="fas fa-book-open"></i>
+                    <span style="flex:1;">${lesson.name}</span>
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+            `;
+        });
+        
+        html += `</div>`;
+        document.getElementById('dynamic-content').innerHTML = html;
+        
+        // تمرير سلس
+        document.getElementById('dynamic-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // عرض قائمة الفيديوهات لدرس معين
+    window.showVideosList = function(lessonIndex) {
+        currentLessonIndex = lessonIndex;
+        const data = lessonsData[currentSubject];
+        if (!data || !data.lessons[lessonIndex]) return;
+        
+        const lesson = data.lessons[lessonIndex];
+        let html = `
+            <div class="videos-list show" id="videosPanel">
+                <button class="back-btn" onclick="showLessonsList('${currentSubject}')"><i class="fas fa-arrow-right"></i> رجوع للدروس</button>
+                <h3 style="color:#1e466e; margin-bottom:15px;">📹 ${lesson.name}</h3>
+        `;
+        
+        lesson.videos.forEach(video => {
+            html += `
+                <div class="video-item" onclick="openInstagramReel('${video.url}')">
+                    <i class="fab fa-instagram"></i>
+                    <span>فيديو رقم ${video.number}</span>
+                    <i class="fas fa-external-link-alt" style="margin-right:auto; font-size:0.8rem;"></i>
+                </div>
+            `;
+        });
+        
+        html += `</div>`;
+        document.getElementById('dynamic-content').innerHTML = html;
+    };
+
+    // فتح ريلز الإنستغرام في تبويب جديد
+    window.openInstagramReel = function(url) {
+        if (url && url.includes("instagram.com")) {
+            window.open(url, '_blank');
+        } else {
+            alert("⚠️ الرجاء تعديل رابط الريلز في الكود ليصبح رابطاً حقيقياً من صفحة الإنستغرام الخاصة بك.");
+        }
+    };
+
+    // إغلاق القوائم
+    window.closeLessons = function() {
+        document.getElementById('dynamic-content').innerHTML = '';
+        currentSubject = null;
+        currentLessonIndex = null;
+    };
+
+    // عند الضغط على بطاقة الجبر
+ document.querySelectorAll('.clickable-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const subject = this.getAttribute('data-subject');
+        if (subject === 'algebra') {
+            showLessonsList('algebra');
+        } else if (subject === 'geometry') {
+            showLessonsList('geometry');  // ✅ تفعيل الهندسة
+        } else {
+            if(this.querySelector('h3')?.innerText.includes('تحضير')) {
+                alert("سيتم إضافة محتوى البكالوريا لاحقاً");
+            }
+        }
+    });
+});
+    // سلس للهيدر
+    document.querySelectorAll('.nav-left a, .nav-right a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const target = document.getElementById(targetId);
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                setTimeout(() => {
+                    window.scrollBy({ top: -70, behavior: 'smooth' });
+                }, 100);
+            }
+        });
+    });
+</script>
+</body>
+</html>
